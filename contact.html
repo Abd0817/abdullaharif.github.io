@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Abdullah Arif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #161616;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.15);
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #6e6e73;
+    --accent: #2997ff;
+    --accent-dim: rgba(41,151,255,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 52px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+  }
+
+  .nav-name { font-size: 15px; font-weight: 500; color: var(--text-primary); text-decoration: none; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-links a.active { color: var(--text-primary); }
+
+  .page-wrap {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    max-width: 980px; margin: 0 auto;
+    padding: 120px 40px 80px;
+  }
+
+  .page-eyebrow {
+    font-size: 13px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  .page-title {
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 600; letter-spacing: -0.04em;
+    line-height: 1.05; margin-bottom: 20px;
+  }
+
+  .page-subtitle {
+    font-family: "Inter", -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 19px; color: var(--text-secondary);
+    font-weight: 400; letter-spacing: -0.01em; max-width: 480px; line-height: 1.6;
+    margin-bottom: 64px;
+  }
+
+  /* CONTACT GRID */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .contact-card {
+    display: flex; align-items: center; gap: 20px;
+    padding: 28px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.25s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: rgba(41,151,255,0.06);
+    transform: translateY(-2px);
+  }
+
+  .contact-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-card-icon svg { width: 20px; height: 20px; color: var(--accent); }
+
+  .contact-card-label {
+    font-size: 13px; color: var(--text-tertiary);
+    margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500;
+  }
+
+  .contact-card-value {
+    font-size: 16px; color: var(--text-primary); font-weight: 500;
+  }
+
+  /* FORM */
+  .form-section-label {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-tertiary); margin-bottom: 32px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 13px; color: var(--text-tertiary);
+    font-weight: 500; letter-spacing: 0.01em;
+  }
+
+  input, textarea, select {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: border-color 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text-tertiary); }
+
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    background: rgba(41,151,255,0.04);
+  }
+
+  textarea { min-height: 140px; }
+
+  .submit-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 24px; gap: 20px; flex-wrap: wrap;
+  }
+
+  .submit-note {
+    font-size: 13px; color: var(--text-tertiary);
+  }
+
+  .btn-submit {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 980px;
+    font-size: 15px; font-weight: 500;
+    background: var(--accent); color: #fff;
+    border: none; cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+
+  .btn-submit:hover { background: #1a84e5; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    padding: 16px 24px;
+    background: rgba(41,151,255,0.08);
+    border: 1px solid rgba(41,151,255,0.2);
+    border-radius: 12px;
+    font-size: 15px; color: var(--accent);
+    margin-top: 16px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px; max-width: 980px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 13px; color: var(--text-tertiary); }
+  footer nav { display: flex; gap: 24px; }
+  footer nav a { font-size: 13px; color: var(--text-tertiary); text-decoration: none; transition: color 0.2s; }
+  footer nav a:hover { color: var(--text-primary); }
+
+  @media (max-width: 680px) {
+    nav { padding: 0 20px; }
+    .page-wrap { padding-left: 20px; padding-right: 20px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .submit-row { flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-name">Abdullah Arif</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <p class="page-eyebrow">Get in touch</p>
+  <h1 class="page-title">Let's talk.</h1>
+  <p class="page-subtitle">
+    Open to co-op opportunities, collaborations, and interesting conversations. Reach out — I'll get back to you within a day.
+  </p>
+
+  <!-- CONTACT CARDS -->
+  <div class="contact-grid" style="grid-template-columns: 1fr 1fr;">
+    <a href="mailto:a35arif@uwaterloo.ca" class="contact-card">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <p class="contact-card-label">Email</p>
+        <p class="contact-card-value">a35arif@uwaterloo.ca</p>
+      </div>
+    </a>
+
+    <a href="https://www.linkedin.com/in/abdullah-arif-91067033b/" target="_blank" class="contact-card">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <p class="contact-card-label">LinkedIn</p>
+        <p class="contact-card-value">linkedin.com/in/abdullah-arif</p>
+      </div>
+    </a>
+
+    <div class="contact-card" style="cursor: default; grid-column: 1 / -1;">
+      <div class="contact-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div>
+        <p class="contact-card-label">Location</p>
+        <p class="contact-card-value">Waterloo, Ontario, Canada</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <p class="form-section-label">Or send a message directly</p>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="name">Your name</label>
+      <input type="text" id="name" placeholder="Jane Smith">
+    </div>
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="jane@company.com">
+    </div>
+    <div class="form-group">
+      <label for="company">Company / Organization</label>
+      <input type="text" id="company" placeholder="Acme Corp">
+    </div>
+    <div class="form-group">
+      <label for="role">Your role</label>
+      <input type="text" id="role" placeholder="Recruiter, Engineer, etc.">
+    </div>
+    <div class="form-group full">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Tell me about the opportunity or what's on your mind..."></textarea>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <p class="submit-note">I typically respond within 24 hours.</p>
+    <button class="btn-submit" onclick="handleSubmit()">
+      Send message
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+
+  <div class="success-msg" id="success">
+    ✓ Message sent — I'll be in touch soon.
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Abdullah Arif. All rights reserved.</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('company').value = '';
+    document.getElementById('role').value = '';
+    document.getElementById('message').value = '';
+  }
+</script>
+</body>
+</html>
